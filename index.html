@@ -201,51 +201,48 @@
 </script>
 
 
+
 <!-- //////////////////////////////////////////////////////////////////////////////// -->
 <!-- ////////////////////////////// Word count function ////////////////////////////// -->
 <!-- //////////////////////////////////////////////////////////////////////////////// -->
 
-<hr>
+
 <script>
   // Function to calculate and display word count for a specified section
   function displayWordCount(sectionId, outputId) {
-    // Get the section (if it doesn't exist, count it as 0 words)
     const section = document.getElementById(sectionId);
     if (!section) { return 0; }
-    // Get the text content from the specified section
-    const text = section.textContent;
-    // Split text into words based on spaces
-    const wordArray = text.trim().split(/\s+/);
-    // Count the words
+
+    const text = section.textContent.trim();
+    const wordArray = text ? text.split(/\s+/) : [];
     const wordCount = wordArray.length;
-    // Show this section's own count, if it has a place to display it
+
     const output = document.getElementById(outputId);
     if (output) { output.innerText = wordCount; }
-    // Return the word count for summing purposes
+
     return wordCount;
   }
 
   // Function to calculate and display total word count from selected sections
   function displayTotalWordCount() {
-    // Calculate word count for each section and accumulate the total
     const IntroductionCount = displayWordCount("Introduction_InText", "introductionWords");
     const HowTheSuitWorksCount = displayWordCount("HowTheSuitWorks_InText", "howWords");
-	const PracticalCount = displayWordCount("Practical_InText", "practicalWords");
+    const PracticalCount = displayWordCount("PracticalApplications_InText", "practicalWords");
     const ConclusionCount = displayWordCount("Conclusion_InText", "conclusionWords");
-    // Abstract and References are shown on their own but not added to the total
+
+    // Abstract and References are shown separately
     displayWordCount("Abstract_InText", "abstractWords");
     displayWordCount("References_InText", "referencesWords");
-    // Calculate the sum of all selected sections
-const totalWordCount = IntroductionCount + HowTheSuitWorksCount + PracticalCount + ConclusionCount;
-	  // Display the total word count
+
+    const totalWordCount = IntroductionCount + HowTheSuitWorksCount + PracticalCount + ConclusionCount;
+
     document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
   }
 
-  // Run both functions when the page loads (only ONE window.onload is allowed)
-  window.onload = function () {
+  // Run both functions when the page loads
+  window.addEventListener("load", function () {
     getLastUpdatedTime();
     displayTotalWordCount();
-  };
+  });
 </script>
-</body>
-</html>
+
