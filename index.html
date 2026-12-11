@@ -36,12 +36,13 @@
 	</style>
 </head>
 
-<body style="background-color:#FFFFFF;margin-left:50px;">
+<body style="background-color:#FADADD;margin-left:50px;">
 
 	<!-- ================= BANNER AND HEADINGS (H1, H2) ================= -->
 	<img src="WebBanner2026.png" alt="Banner" width="1200" height="300">
 	<h1><b>ENG0018 Computer Laboratory 2026/27</b></h1>
 	<h2>Student URN: 6975203</h2>
+	<h3>Word count: <span id="totalWordCount"></span></h3>
 	<hr>
 	<h2 style="font-family:calibri;"><b>Conference paper: Superhero suits in the real world: How exoskeletons help human strength and mobility</b></h2>
 	<hr>
@@ -64,7 +65,6 @@
 	<div id="Abstract_InText">
 		<p>Robotic exoskeletons are wearable suits which are designed to amplify human strength and endurance. This article looks at what exoskeletons actually are, their current applications in the real world across health care and industrial sectors and challenges in engineering that are preventing it from becoming widespread. Whilst actuators and sensors skillfully assist with physical rehabilitation and reduce workplace injuries during heavy lifting, many challenges such as user comfort and bulkiness of the suit remain. Resolving these challenges will be essential in order to transform this technology into being accessible globally.</p>
 	</div>
-	<p class="info">Abstract word count: <span id="abstractWords"></span></p>
 	<hr>
 
 	<!-- ================= MAIN ARTICLE (800-1000 WORDS TARGET) ================= -->
@@ -103,7 +103,6 @@
 			<p>Overall, while modern robotic exoskeletons may not allow us to fly or lift bulky cars like Iron Man, they are helping humanity in a different but still, meaningful way. With its mechanical and robotic systems, it closes the gap between biology and robotics by assisting workers with strenuous labour and helping restore some, if not, full mobility in some patients in rehabilitation. However, exoskeletons are still currently facing engineering hurdles such as the frame being too bulky or user fatigue and a lack of long term clinical data to assess its effectiveness. Researchers are currently trying to refine these designs by trying to make them lighter, much more accessible and adaptable for everyone.</p>
 		</div>
 	</div>
-	<p class="info" id="mainArticleWordCount"></p>
 	<hr>
 
 	<!-- ================= REFERENCES ================= -->
@@ -179,40 +178,19 @@
 <!-- ////////////////////////////// Word count function ////////////////////////////// -->
 <!-- //////////////////////////////////////////////////////////////////////////////// -->
 <script>
-  function countWordsInElement(elementId) {
-    const el = document.getElementById(elementId);
+  // Counts the words in the main article only (Introduction to Conclusion,
+  // including sub-headings, the table and in-text citations).
+  // The abstract and reference list are outside this div, so they are not counted.
+  function countMainArticleWords() {
+    const el = document.getElementById("MainArticle_InText");
     if (!el) { return 0; }
     const text = el.textContent.trim();
     return text ? text.split(/\s+/).length : 0;
   }
 
-  function displayWordCounts() {
-    const abstractCount = countWordsInElement("Abstract_InText");
-    const mainArticleCount = countWordsInElement("MainArticle_InText");
-
-    const abstractOutput = document.getElementById("abstractWords");
-    if (abstractOutput) {
-      abstractOutput.innerText = abstractCount;
-    }
-
-    let statusText = "";
-    if (mainArticleCount < 800) {
-      statusText = ` (${800 - mainArticleCount} words below 800-word minimum)`;
-    } else if (mainArticleCount > 1000) {
-      statusText = ` (${mainArticleCount - 1000} words above 1000-word maximum)`;
-    } else {
-      statusText = " (Within 800–1000 word target)";
-    }
-
-    const mainOutput = document.getElementById("mainArticleWordCount");
-    if (mainOutput) {
-      mainOutput.innerText = `Main article word count (Introduction to Conclusion, including sub-headings and table): ${mainArticleCount}${statusText}`;
-    }
-  }
-
   window.addEventListener("load", function () {
     getLastUpdatedTime();
-    displayWordCounts();
+    document.getElementById("totalWordCount").innerText = countMainArticleWords();
   });
 </script>
 
